@@ -42,7 +42,7 @@ h1 span { color: var(--sable); }
 /* ---------- Carte d'inscription ---------- */
 .carte { background: var(--creme); color: var(--encre); border-radius: 22px; padding: 24px 22px 22px;
   box-shadow: 0 18px 40px -18px rgba(0,0,0,.55); position: relative; }
-.carte h2 { margin: 0 0 4px; font: 800 26px/1.1 var(--display); color: var(--petrole-nuit); }
+.carte h2 { margin: 0 0 16px; font: 800 26px/1.1 var(--display); color: var(--petrole-nuit); }
 .carte .sous { margin: 0 0 18px; color: var(--gris); font-size: 16px; }
 .champs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .champ { display: grid; gap: 6px; }
@@ -141,7 +141,6 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
     <!-- Étape 1 : inscription -->
     <form class="carte" id="inscription" novalidate>
       <h2>Pour télécharger l'application</h2>
-      <p class="sous">3 infos, 20 secondes. Le téléchargement s'ouvre juste après.</p>
       <div class="champs">
         <div class="champ">
           <label for="nom">Nom</label>
@@ -154,7 +153,7 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
         <div class="champ large">
           <label for="telephone">Téléphone</label>
           <input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required>
-          <small class="pourquoi">Les TDAH détestent les mails : ils s'y perdent et ne les ouvrent jamais. Ici, c'est un message ou un vocal, pas de mail.</small>
+          <small class="pourquoi">Les TDAH détestent les mails.</small>
         </div>
       </div>
       <div class="piege" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
@@ -164,7 +163,7 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
       <ul class="rassure"><li>Gratuit</li><li>Pas de mail</li><li>Pas de spam</li></ul>
-      <p class="consent">En t'inscrivant, tu acceptes que Valentin te contacte par téléphone ou WhatsApp au sujet de l'appli. Tu peux lui demander d'effacer tes infos à tout moment.</p>
+      <p class="consent">Valentin peut t'envoyer un vocal pour t'aider au sujet de l'appli. Tu peux lui demander d'effacer tes infos à tout moment.</p>
     </form>
 
     <!-- Étape 2 : téléchargement débloqué -->
