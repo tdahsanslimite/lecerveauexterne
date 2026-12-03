@@ -277,6 +277,28 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
   var params = new URLSearchParams(location.search);
   var source = params.get('v') || params.get('src') || params.get('utm_campaign') || '';
 
+  // ===== Suivi anonyme des visiteurs (onglet « Stats » du tableau) : aucun nom, aucun numéro. =====
+  var t0 = Date.now(), etapeMax = 'visite', parti = false;
+  var appareil = /Android/i.test(navigator.userAgent) ? 'Android' : (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iPhone' : 'Autre');
+  var visiteur = '';
+  try { visiteur = localStorage.getItem('lce-visiteur') || ''; if (!visiteur) { visiteur = Math.random().toString(36).slice(2, 10); localStorage.setItem('lce-visiteur', visiteur); } } catch (e) {}
+  function secondes() { return Math.round((Date.now() - t0) / 1000); }
+  function stat(evenement, detail) {
+    if (!SCRIPT_URL) return;
+    if (evenement !== 'depart') etapeMax = evenement;
+    var corps = JSON.stringify({ type: 'stat', key: CLE, evenement: evenement, visiteur: visiteur, secondes: secondes(), source: source, appareil: appareil, detail: detail || '' });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(SCRIPT_URL, new Blob([corps], { type: 'text/plain;charset=utf-8' }))) return;
+    } catch (e) {}
+    try { fetch(SCRIPT_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: corps }); } catch (e) {}
+  }
+  function depart() { if (parti) return; parti = true; stat('depart', etapeMax); }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') depart(); });
+  window.addEventListener('pagehide', depart);
+  var saisieVue = false;
+  document.getElementById('inscription').addEventListener('focusin', function () { if (!saisieVue) { saisieVue = true; stat('saisie'); } });
+  document.querySelectorAll('[data-os]').forEach(function (a) { a.addEventListener('click', function () { stat('telechargement', a.dataset.os === 'ios' ? 'iPhone' : 'Android'); }); });
+
   function chiffres(t) { return (t || '').replace(/\D/g, ''); }
 
   function debloquer(prenom, focus) {
@@ -289,6 +311,7 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
 
   // Déjà inscrit sur ce téléphone : on ne redemande rien.
   try { var deja = JSON.parse(localStorage.getItem(MEMO) || 'null'); if (deja) debloquer(deja.prenom, false); } catch (e) {}
+  stat('visite', (typeof deja !== 'undefined' && deja) ? 'déjà inscrit' : '');
 
   function marquer(champ, faux) { champ.setAttribute('aria-invalid', faux ? 'true' : 'false'); }
 
@@ -304,6 +327,7 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
     if (form.site.value) { debloquer(prenom, true); return; } // robot : on ne l'enregistre pas
 
     bouton.disabled = true; bouton.firstElementChild.textContent = 'Un instant…';
+    stat('inscription');
     var donnees = { type: 'inscription', key: CLE, prenom: prenom, nom: nom, telephone: tel, source: source, page: location.href.split('?')[0] };
 
     function fini() {
