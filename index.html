@@ -309,8 +309,9 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
     if (focus) { ok.focus({ preventScroll: true }); ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }
 
-  // Déjà inscrit sur ce téléphone : on ne redemande rien.
-  try { var deja = JSON.parse(localStorage.getItem(MEMO) || 'null'); if (deja) debloquer(deja.prenom, false); } catch (e) {}
+  // Déjà inscrit sur ce téléphone : on redemande quand même nom, prénom et téléphone (décision de Valentin, 7 déc.) ;
+  // la visite est seulement notée « déjà inscrit » dans Stats, et le tableau marque la ligne « Réinscrit ».
+  try { var deja = JSON.parse(localStorage.getItem(MEMO) || 'null'); } catch (e) {}
   stat('visite', (typeof deja !== 'undefined' && deja) ? 'déjà inscrit' : '');
 
   function marquer(champ, faux) { champ.setAttribute('aria-invalid', faux ? 'true' : 'false'); }
