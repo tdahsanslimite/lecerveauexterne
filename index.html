@@ -328,7 +328,7 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
     if (form.site.value) { debloquer(prenom, true); return; } // robot : on ne l'enregistre pas
 
     bouton.disabled = true; bouton.firstElementChild.textContent = 'Un instant…';
-    var donnees = { type: 'inscription', key: CLE, prenom: prenom, nom: nom, telephone: tel, source: source, page: location.href.split('?')[0] };
+    var donnees = { type: 'inscription', key: CLE, prenom: prenom, nom: nom, telephone: tel, source: source, page: location.href.split('?')[0], visiteur: visiteur, secondes: secondes() };
 
     function fini() {
       // Noté APRÈS l'envoi de l'inscription : deux envois simultanés au script, et la stat se perdait.
