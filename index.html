@@ -171,13 +171,13 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
       <h2>C'est bon<span data-prenom></span> !</h2>
       <p class="sous" style="margin-bottom:0">Choisis ton téléphone :</p>
       <div class="ctas" data-ctas>
-        <a class="cta" data-os="android" href="https://github.com/tdahsanslimite/cerveau-externe-telechargement/releases/latest/download/cerveau-externe.apk">
+        <a class="cta" data-os="android" data-telecharge="Android" href="https://github.com/tdahsanslimite/cerveau-externe-telechargement/releases/latest/download/cerveau-externe.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
           <span class="txt">J'ai un Android<small>Télécharger l'appli · 34 Mo</small></span>
         </a>
-        <a class="cta secondaire" data-os="ios" href="https://tdahsanslimite.github.io/cerveau-externe-telechargement/">
+        <a class="cta secondaire" data-os="ios" href="#installer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-          <span class="txt">J'ai un iPhone<small>Ouvrir la version web</small></span>
+          <span class="txt">J'ai un iPhone<small>Voir comment l'installer</small></span>
         </a>
       </div>
       <p class="vocal"><b>Garde ton téléphone pas loin :</b> je t'envoie un petit vocal pour t'aider à démarrer. Valentin</p>
@@ -224,12 +224,15 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
         <button type="button" role="tab" data-tab="android" aria-selected="true">Android</button>
         <button type="button" role="tab" data-tab="ios" aria-selected="false">iPhone</button>
       </div>
-      <ol class="etapes" data-pane="ios" hidden>
-        <li><strong>Ouvre le lien dans Safari</strong><span>Touche « J'ai un iPhone ». Si la page s'ouvre dans une autre appli (Instagram, Messenger…), touche ⋯ puis <span class="ecran">Ouvrir dans Safari</span>.</span></li>
+      <div data-pane="ios" hidden>
+      <ol class="etapes">
+        <li><strong>Lis ces étapes avant de toucher le bouton</strong><span>Le bouton en bas ouvre l'appli dans Safari. Si elle s'ouvre dans une autre appli (Instagram, Messenger…), touche ⋯ puis <span class="ecran">Ouvrir dans Safari</span>.</span></li>
         <li><strong>Touche « Partager »</strong><span>Le carré avec une flèche vers le haut, en bas de l'écran (ou en haut sur iPad).</span></li>
         <li><strong>Sur l'écran d'accueil</strong><span>Descends dans la liste et touche <span class="ecran">Sur l'écran d'accueil</span>, puis <span class="ecran">Ajouter</span>.</span></li>
         <li><strong>Ouvre LCE depuis l'icône</strong><span>Toujours depuis l'icône, pas depuis Safari : c'est ce qui garde tes notes en sécurité.</span></li>
       </ol>
+      <a class="cta" style="margin:8px 0 48px" data-telecharge="iPhone" href="https://tdahsanslimite.github.io/cerveau-externe-telechargement/">Ouvrir LCE dans Safari</a>
+      </div>
       <ol class="etapes" data-pane="android">
         <li><strong>Touche « J'ai un Android »</strong><span>Depuis ton téléphone. Le fichier <span class="ecran">cerveau-externe.apk</span> arrive dans tes téléchargements.</span></li>
         <li><strong>Ouvre le fichier</strong><span>Touche la notification de fin de téléchargement, ou ouvre l'appli Fichiers › Téléchargements.</span></li>
@@ -297,7 +300,7 @@ section h2 { font: 800 30px/1.1 var(--display); letter-spacing: -.02em; margin: 
   window.addEventListener('pagehide', depart);
   var saisieVue = false;
   document.getElementById('inscription').addEventListener('focusin', function () { if (!saisieVue) { saisieVue = true; stat('saisie'); } });
-  document.querySelectorAll('[data-os]').forEach(function (a) { a.addEventListener('click', function () { stat('telechargement', a.dataset.os === 'ios' ? 'iPhone' : 'Android'); }); });
+  document.querySelectorAll('[data-telecharge]').forEach(function (a) { a.addEventListener('click', function () { stat('telechargement', a.dataset.telecharge); }); });
 
   function chiffres(t) { return (t || '').replace(/\D/g, ''); }
 
